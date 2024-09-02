@@ -1,10 +1,34 @@
 # Using MPD in 2024
 
-# Set up
+## Set up
+Follow the [initial instructions from here](https://www.danaukes.com/notebook/mujoco-notes/) to install some of the binaries needed _but not packaged with_ `mujoco`.
 
-# Final environment settings
+```bash
+#conda create --name mujoco_env
+conda create -n mujoco python=3.9
+conda activate mujoco
+conda install pip
+# cannot install jupyter, but you can install jupyter lab, according to this: <https://stackoverflow.com/questions/50675004/conflicting-python-version-in-jupyter-notebookconda>
+conda install jupyterlab scipy
+conda install -c conda-forge glew
+conda install -c conda-forge mesalib
+conda install -c anaconda mesa-libgl-cos6-x86_64
+conda install -c menpo glfw3
+pip install mujoco==2.3.7 mediapy mujoco-python-viewer
+```
 
-# Initial results
+Then, install our environment's specific things:
+```
+pip install botorch gpytorch torch torchvision gymnasium imageio
+```
+From my testing, it didn't seem like we needed to pin these libraries. Often, _pinning_ was what created a ton of errors.
+
+Alternatively, you can just use
+```bash
+pip install -r mujoco_env.txt
+```
+
+## Initial results
 After the initial setup as well as required changes made here (which should not impact functionality, we try the commands on the README page.
 ```bash
 python run_rl_experiment.py -c ./configs/rl_experiment/mpd_default.yaml
