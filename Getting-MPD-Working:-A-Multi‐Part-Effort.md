@@ -380,3 +380,11 @@ tensor([[0.1527, 0.1387, 0.0492, 0.1368, 0.0865, 0.1096, 0.1523, 0.1315, 0.0048,
          0.1456, 0.1393, 0.0813, 0.1277, 0.0309, 0.0854, 0.1571]],
        grad_fn=<SoftplusBackward0>)
 ```
+
+## Results for RL Experiments (that ran)
+
+### `mpd_default` with TurBO hypers:
+
+![mpd_w_turbo](https://github.com/user-attachments/assets/0900d72c-c01c-46a3-b9bc-8fbd555be5c1)
+
+
