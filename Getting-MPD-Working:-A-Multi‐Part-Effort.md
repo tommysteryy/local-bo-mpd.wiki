@@ -296,3 +296,87 @@ There are a few issues here, it seems:
 - `scipy` failing to optimize the generate_candidates in the `optimize_acqf()` function
 - The probabilities being outputted being fixed, alternating numbers, indicating some kind of error
 - After one MPD iteration it seems to step "out" of the UniformPrior set on the parameters.
+
+#### Swimmer
+The same error occurs for `Hopper` as it does for Swimmer:
+
+```
+...
+...
+Moving in direction with uphill probability:  tensor([[0.8772]])
+Moving in direction with uphill probability:  tensor([[0.9883]])
+Moving in direction with uphill probability:  tensor([[0.8772]])
+Moving in direction with uphill probability:  tensor([[0.9883]])
+Moving in direction with uphill probability:  tensor([[0.8772]])
+theta_t: [[ 3.78570367e-05 -1.96480583e-02  5.76127060e-02  2.29493920e-02
+   4.98889834e-02 -3.79830152e-02  1.32965315e-02  1.07433265e-02
+   7.60626644e-02  3.39697511e-03  1.52001921e-02  5.36500067e-02
+   3.11963744e-02  6.52932227e-02 -4.41884957e-02 -3.13120382e-03]] predicted mean  7.98 and variance  0.52 of f(theta_i).
+lengthscale: [[0.15499999 0.15499999 0.15499999 0.15499999 0.15499999 0.15499999
+  0.15499999 0.15499999 0.15499999 0.15499999 0.15499999 0.15499999
+  0.15499999 0.15499999 0.15499999 0.15499999]], outputscale: 1.708846926689148,  noise [0.01]
+--- Iteration 2 (17 objective calls so far) ---
+Start of step.
+Reward of parameters theta_(t-1): 0.07.
+Traceback (most recent call last):
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/run_rl_experiment.py", line 94, in <module>
+    params, calls_in_iteration = loop(
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/loop.py", line 79, in loop
+    optimizer()
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/optimizers.py", line 49, in __call__
+    self.step()
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/optimizers.py", line 1069, in step
+    botorch.fit.fit_gpytorch_model(mll)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 164, in fit_gpytorch_model
+    mll = fit_gpytorch_mll(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 105, in fit_gpytorch_mll
+    return FitGPyTorchMLL(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/utils/dispatcher.py", line 93, in __call__
+    return func(*args, **kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 252, in _fit_fallback
+    optimizer(mll, closure=closure, **optimizer_kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/fit.py", line 92, in fit_gpytorch_mll_scipy
+    result = scipy_minimize(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/core.py", line 109, in scipy_minimize
+    raw = minimize_with_timeout(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/utils/timeout.py", line 80, in minimize_with_timeout
+    return optimize.minimize(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_minimize.py", line 713, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_lbfgsb_py.py", line 369, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 296, in fun_and_grad
+    self._update_fun()
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 262, in _update_fun
+    self._update_fun_impl()
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 163, in update_fun
+    self.f = fun_wrapped(self.x)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 145, in fun_wrapped
+    fx = fun(np.copy(x), *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_optimize.py", line 78, in __call__
+    self._compute_if_needed(x, *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_optimize.py", line 72, in _compute_if_needed
+    fg = self.fun(x, *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/core.py", line 150, in __call__
+    value_tensor, grad_tensors = self.closure(**kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/core.py", line 64, in __call__
+    values = self.forward(**kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/model_closures.py", line 176, in closure
+    log_likelihood = mll(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/module.py", line 31, in __call__
+    outputs = self.forward(*inputs, **kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/mlls/exact_marginal_log_likelihood.py", line 65, in forward
+    res = self._add_other_terms(res, params)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/mlls/exact_marginal_log_likelihood.py", line 44, in _add_other_terms
+    prior_term = prior.log_prob(closure(module))
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/priors/prior.py", line 27, in log_prob
+    return super(Prior, self).log_prob(self.transform(x))
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/torch/distributions/uniform.py", line 84, in log_prob
+    self._validate_sample(value)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/torch/distributions/distribution.py", line 315, in _validate_sample
+    raise ValueError(
+ValueError: Expected value argument (Tensor of shape (1, 16)) to be within the support (Interval(lower_bound=0.009999999776482582, upper_bound=0.30000001192092896)) of the distribution UniformPrior(low: 0.009999999776482582, high: 0.30000001192092896), but found invalid values:
+tensor([[0.1527, 0.1387, 0.0492, 0.1368, 0.0865, 0.1096, 0.1523, 0.1315, 0.0048,
+         0.1456, 0.1393, 0.0813, 0.1277, 0.0309, 0.0854, 0.1571]],
+       grad_fn=<SoftplusBackward0>)
+```
