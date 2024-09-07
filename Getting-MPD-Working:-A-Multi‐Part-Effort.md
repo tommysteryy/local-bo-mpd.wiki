@@ -128,7 +128,7 @@ lengthscale_hyperprior:
 ```
 Which does not hold true, I guess, for the `swimmer` environment.
 
-#### Workaround
+##### Workaround
 To test out functionality though, we can switch out the hyperparameter configs for those used in [TurBO](https://github.com/uber-research/TuRBO/blob/de0db39f481d9505bb3610b7b7aa0ebf7702e4a5/turbo/gp.py#L47-L53):
 
 ```diff
