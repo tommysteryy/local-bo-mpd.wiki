@@ -381,6 +381,10 @@ tensor([[0.1527, 0.1387, 0.0492, 0.1368, 0.0865, 0.1096, 0.1523, 0.1315, 0.0048,
        grad_fn=<SoftplusBackward0>)
 ```
 
+#### Cartpole
+
+The same error as both `Swimmer` and `Hopper`.
+
 ## Results for RL Experiments (that ran)
 
 ### `mpd_default` with TurBO hypers:
@@ -388,3 +392,5 @@ tensor([[0.1527, 0.1387, 0.0492, 0.1368, 0.0865, 0.1096, 0.1523, 0.1315, 0.0048,
 ![mpd_w_turbo](https://github.com/user-attachments/assets/0900d72c-c01c-46a3-b9bc-8fbd555be5c1)
 
 
+## Results for "Custom" Experiments:
+<TODO>
