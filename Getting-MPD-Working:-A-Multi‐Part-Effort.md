@@ -29,12 +29,17 @@ pip install -r mujoco_env.txt
 ```
 
 ## Initial results
-After the initial setup as well as required changes made here (which should not impact functionality, we try the commands on the README page.
+
+### RL experiments
+
+#### `mpd_default.yaml`
+
+This is the configuration suggested to be used in the main README. 
 ```bash
 python run_rl_experiment.py -c ./configs/rl_experiment/mpd_default.yaml
 ```
 
-This outputs this error, everytime:
+This will output this error after the first iteration:
 
 ```
 Uphill prob: 1.0
@@ -123,7 +128,7 @@ lengthscale_hyperprior:
 ```
 Which does not hold true, I guess, for the `swimmer` environment.
 
-## Workaround
+#### Workaround
 To test out functionality though, we can switch out the hyperparameter configs for those used in [TurBO](https://github.com/uber-research/TuRBO/blob/de0db39f481d9505bb3610b7b7aa0ebf7702e4a5/turbo/gp.py#L47-L53):
 
 ```diff
@@ -171,3 +176,123 @@ index 62a53ac..886d6bf 100644
 ```
 
 And this produces a beautiful long running output. :))
+
+#### `Hopper`
+
+This can be performed using these commands:
+
+```bash
+python run_rl_experiment.py -c ./configs/rl_experiment/hopper/mpd.yaml 
+```
+
+This is the output:
+
+```
+--- Iteration 1 (0 objective calls so far) ---
+Start of step.
+Reward of parameters theta_(t-1): -0.00.
+Acquiring points for gradient
+/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/optimize.py:367: RuntimeWarning: Optimization failed in `gen_candidates_scipy` with the following warning(s):
+[OptimizationWarning('Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL_TERMINATION_IN_LNSRCH.')]
+Trying again with a new set of initial conditions.
+  warnings.warn(first_warn_msg, RuntimeWarning)
+/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/optimize.py:367: RuntimeWarning: Optimization failed in `gen_candidates_scipy` with the following warning(s):
+[OptimizationWarning('Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL_TERMINATION_IN_LNSRCH.')]
+Trying again with a new set of initial conditions.
+  warnings.warn(first_warn_msg, RuntimeWarning)
+/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/optimize.py:367: RuntimeWarning: Optimization failed in `gen_candidates_scipy` with the following warning(s):
+[OptimizationWarning('Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL_TERMINATION_IN_LNSRCH.')]
+Trying again with a new set of initial conditions.
+  warnings.warn(first_warn_msg, RuntimeWarning)
+
+Moving in direction with uphill probability:  tensor([[0.8972]])
+Moving in direction with uphill probability:  tensor([[0.7713]])
+Moving in direction with uphill probability:  tensor([[0.8972]])
+Moving in direction with uphill probability:  tensor([[0.7713]])
+...
+...
+Moving in direction with uphill probability:  tensor([[0.8972]])
+Moving in direction with uphill probability:  tensor([[0.7713]])
+Moving in direction with uphill probability:  tensor([[0.8972]])
+Moving in direction with uphill probability:  tensor([[0.7713]])
+theta_t: [[-0.17362507  0.5112879  -1.4851066   0.84561396 -0.7275307   0.9477434
+   0.14092803 -1.239578    0.6079585   0.12926438 -0.24365216  0.31042287
+   0.4336487   0.32059255 -0.03370907  0.14188176 -0.16968247 -0.01220222
+   0.25563812  0.10253462 -0.20760165 -0.06723877  0.01259375  0.05182513
+  -0.07115347  0.00879883  0.03662021 -0.0481879  -0.04258557  0.09581632
+  -0.04049188 -0.00377081  0.0717115   0.23492257 -0.6954854   1.9795604 ]] predicted mean  7.54 and variance  0.51 of f(theta_i).
+lengthscale: [[0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255
+  0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255
+  0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255 0.255]], outputscale: 1.7129007577896118,  noise [0.02]
+--- Iteration 2 (33 objective calls so far) ---
+Start of step.
+Reward of parameters theta_(t-1): 0.09.
+Traceback (most recent call last):
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/run_rl_experiment.py", line 94, in <module>
+    params, calls_in_iteration = loop(
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/loop.py", line 79, in loop
+    optimizer()
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/optimizers.py", line 49, in __call__
+    self.step()
+  File "/scratch/st-gpleiss-1/txu25/local-bo-mpd/src/optimizers.py", line 1069, in step
+    botorch.fit.fit_gpytorch_model(mll)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 164, in fit_gpytorch_model
+    mll = fit_gpytorch_mll(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 105, in fit_gpytorch_mll
+    return FitGPyTorchMLL(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/utils/dispatcher.py", line 93, in __call__
+    return func(*args, **kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/fit.py", line 252, in _fit_fallback
+    optimizer(mll, closure=closure, **optimizer_kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/fit.py", line 92, in fit_gpytorch_mll_scipy
+    result = scipy_minimize(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/core.py", line 109, in scipy_minimize
+    raw = minimize_with_timeout(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/utils/timeout.py", line 80, in minimize_with_timeout
+    return optimize.minimize(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_minimize.py", line 713, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_lbfgsb_py.py", line 369, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 296, in fun_and_grad
+    self._update_fun()
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 262, in _update_fun
+    self._update_fun_impl()
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 163, in update_fun
+    self.f = fun_wrapped(self.x)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_differentiable_functions.py", line 145, in fun_wrapped
+    fx = fun(np.copy(x), *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_optimize.py", line 78, in __call__
+    self._compute_if_needed(x, *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/scipy/optimize/_optimize.py", line 72, in _compute_if_needed
+    fg = self.fun(x, *args)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/core.py", line 150, in __call__
+    value_tensor, grad_tensors = self.closure(**kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/core.py", line 64, in __call__
+    values = self.forward(**kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/botorch/optim/closures/model_closures.py", line 176, in closure
+    log_likelihood = mll(
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/module.py", line 31, in __call__
+    outputs = self.forward(*inputs, **kwargs)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/mlls/exact_marginal_log_likelihood.py", line 65, in forward
+    res = self._add_other_terms(res, params)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/mlls/exact_marginal_log_likelihood.py", line 44, in _add_other_terms
+    prior_term = prior.log_prob(closure(module))
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/gpytorch/priors/prior.py", line 27, in log_prob
+    return super(Prior, self).log_prob(self.transform(x))
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/torch/distributions/uniform.py", line 84, in log_prob
+    self._validate_sample(value)
+  File "/home/txu25/.conda/envs/mujoco/lib/python3.9/site-packages/torch/distributions/distribution.py", line 315, in _validate_sample
+    raise ValueError(
+ValueError: Expected value argument (Tensor of shape (1, 36)) to be within the support (Interval(lower_bound=0.009999999776482582, upper_bound=0.5)) of the distribution UniformPrior(low: 0.009999999776482582, high: 0.5), but found invalid values:
+tensor([[0.3336, 0.3883, 0.0619, 0.1138, 0.2352, 0.1442, 0.3859, 0.1462, 0.1949,
+         0.4638, 0.1999, 0.0474, 0.1504, 0.1503, 0.3351, 0.1541, 0.1056, 0.3605,
+         0.1982, 0.4135, 0.1128, 0.3551, 0.5229, 0.3601, 0.1782, 0.3342, 0.2381,
+         0.2038, 0.3022, 0.0768, 0.2493, 0.4964, 0.2898, 0.3869, 0.1146, 0.0767]],
+       grad_fn=<SoftplusBackward0>)
+```
+
+There are a few issues here, it seems:
+- `scipy` failing to optimize the generate_candidates in the `optimize_acqf()` function
+- The probabilities being outputted being fixed, alternating numbers, indicating some kind of error
+- After one MPD iteration it seems to step "out" of the UniformPrior set on the parameters.
