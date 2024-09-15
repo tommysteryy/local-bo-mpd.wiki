@@ -393,4 +393,11 @@ The same error as both `Swimmer` and `Hopper`.
 
 
 ## Results for "Custom" Experiments:
-<TODO>
+![performance](https://github.com/user-attachments/assets/8ea90ed8-74ad-455f-a721-0f148d3af6d0)
+
+This is the first experiment which can essentially reproduce the results from the paper, pasted below for reference:
+
+
+<img width="500" alt="Screenshot 2024-09-15 at 4 09 18 PM" src="https://github.com/user-attachments/assets/d0d19765-af55-4c5c-8be4-b6e072f00fcd">
+
+
