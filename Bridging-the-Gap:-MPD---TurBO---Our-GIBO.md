@@ -24,11 +24,34 @@ We will:
 
 ## Part 1: `custom` (200D Rover) Function
 
-We will take the `src/custom_functions.py` file as-is from the MPD repository and use it in the TurBO/GIBO repository. This works because it's a fully self-contained module.
+### Replicating MPD's `custom` function as-is
 
-Due to various differences between my repository & MPD's, experiments using the `custom` functions will be ran separately. 
+To run the `custom` functions in MPD, we simply need to create a light-weight python environment and follow their instructions. The existing environment from <THE OTHER ARTICLE> will work for this.
 
-Then, the results will come together in it's own plot.
+As the README states:
+
+> Run the Rover trajectory planning function with the proposed method MPD.
+>
+> ```
+> python run_custom_experiment.py -c ./configs/custom_experiment/mpd_default.yaml
+> ```
+
+The script itself requires some additional logic to **store** the outputs, and visualize the results. That is implemented here. Running this on `UBC Sockeye` cluster, we can find the results:
+
+<img width="326" src="https://github.com/user-attachments/assets/d1116a73-056b-4ee4-b2f2-df7ba0d6b391">
+
+This is **highly** similar to the results from the paper, screenshotted below:
+
+<img width="326" alt="Screenshot 2024-09-21 at 3 53 04 PM" src="https://github.com/user-attachments/assets/e14cb325-0ad5-4d7b-b660-f56d6156d189">
+
+### Getting GIBO and TuRBO working on `custom` functions
+
+Since the `src/custom_functions.py` file is an isolated module, we can copy this file as is and use it for `TuRBO` and `GIBO`. All in all, the API was highly similar. A few minor changes were required:
+- Change from negative to positive because MPD runs gradient *ascent* but TuRBO and GIBO run gradient *descent*
+- Add support for both `torch.tensor` (1 x D) inputs and `numpy.array` (0 X D) inputs used by GIBO and TuRBO respectively.
+
+Similarly, we run this on the UBC Sockeye cluster, and yield the following results:
+<INSERT RESULTS HERE>
 
 ## Part 2: `Ackley` Function
 
