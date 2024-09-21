@@ -38,7 +38,7 @@ As the README states:
 
 The script itself requires some additional logic to **store** the outputs, and visualize the results. That is implemented here. Running this on `UBC Sockeye` cluster, we can find the results:
 
-<img width="326" src="https://github.com/user-attachments/assets/d1116a73-056b-4ee4-b2f2-df7ba0d6b391">
+<img width="335" src="https://github.com/user-attachments/assets/d3987e4f-d9ae-46fb-ab39-79903f90238b">
 
 This is **highly** similar to the results from the paper, screenshotted below:
 
