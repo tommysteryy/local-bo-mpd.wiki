@@ -8,13 +8,13 @@ There are challenges with comparing our existing work with those of MPD:
 
 ## Proposed Solution:
 
-However, there is one opportunity: `custom_functions` as implemented in MPD:
+Since GIBO and TuRBO already run on the same set of APIs, we want to bring MPD as close as possible to it. Fortunately, `custom_functions` in MPD are **very** similar to how GIBO and TuRBO work:
 - Agnostic to priors/lengthscales
 - A completely isolated module
 - I _can_ replicate MPD's performance on it locally
 - Uses the same API for objective function as GIBO + TuRBO.
 
-Hence, this provides us an opportunity to compare MPD, GIBO and TuRBO directly. 
+This provides us an opportunity to compare MPD, GIBO and TuRBO directly.
 
 ## Approach
 
