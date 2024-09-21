@@ -60,7 +60,7 @@ Next, let's also investigate the opposite direction - run MPD on something which
 ### Running GIBO / TuRBO on Ackley
 This is already implemented. To keep things fair *at least* at the dimension level, we will run Ackley with `D=200`. The results look something like this:
 
-<RESULTS>
+RESULTS
 
 ### Running MPD on `Ackley`
 
@@ -70,7 +70,7 @@ Fortunately, the engineering effort is minimal. Here are some of the additions t
 
 The results look something like this:
 
-<RESULTS>
+RESULTS
 
 ## Commentary and Conclusions
 
