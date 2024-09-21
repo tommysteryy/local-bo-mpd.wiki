@@ -55,4 +55,25 @@ Similarly, we run this on the UBC Sockeye cluster, and yield the following resul
 
 ## Part 2: `Ackley` Function
 
+Next, let's also investigate the opposite direction - run MPD on something which TuRBO and GIBO performs well on. Since the APIs are the same, the engineering effort required is minimal. 
 
+### Running GIBO / TuRBO on Ackley
+This is already implemented. To keep things fair *at least* at the dimension level, we will run Ackley with `D=200`. The results look something like this:
+
+<RESULTS>
+
+### Running MPD on `Ackley`
+
+Fortunately, the engineering effort is minimal. Here are some of the additions to the `run_custom_experiment.py` file, mostly for:
+- Adding additional argument to choose between `Ackley` and `Rover` functions
+- Ensuring Ackley is *negated* for MPD
+
+The results look something like this:
+
+<RESULTS>
+
+## Commentary and Conclusions
+
+Some ideas/threads to pull on:
+- Why does TuRBO/GIBO perform so poorly on the `Rover` function?
+- It seems like the configurations for the GP for MPD make it good at `Rover` and maybe not other things. Could we confirm this hypothesis?
