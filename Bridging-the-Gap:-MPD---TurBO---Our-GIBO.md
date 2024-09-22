@@ -51,7 +51,8 @@ Since the `src/custom_functions.py` file is an isolated module, we can copy this
 - Add support for both `torch.tensor` (1 x D) inputs and `numpy.array` (0 X D) inputs used by GIBO and TuRBO respectively.
 
 Similarly, we run this on the UBC Sockeye cluster, and yield the following results:
-<INSERT RESULTS HERE>
+
+INSERT RESULTS HERE
 
 ## Part 2: `Ackley` Function
 
