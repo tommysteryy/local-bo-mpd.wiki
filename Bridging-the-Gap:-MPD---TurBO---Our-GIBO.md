@@ -38,11 +38,11 @@ As the README states:
 
 The script itself requires some additional logic to **store** the outputs, and visualize the results. That is implemented here. Running this on `UBC Sockeye` cluster, we can find the results:
 
-<img width="335" src="https://github.com/user-attachments/assets/d3987e4f-d9ae-46fb-ab39-79903f90238b">
+<img width="450" src="https://github.com/user-attachments/assets/d3987e4f-d9ae-46fb-ab39-79903f90238b">
 
 This is **highly** similar to the results from the paper, screenshotted below:
 
-<img width="326" alt="Screenshot 2024-09-21 at 3 53 04 PM" src="https://github.com/user-attachments/assets/e14cb325-0ad5-4d7b-b660-f56d6156d189">
+<img width="420" alt="Screenshot 2024-09-21 at 3 53 04 PM" src="https://github.com/user-attachments/assets/e14cb325-0ad5-4d7b-b660-f56d6156d189">
 
 ### Getting GIBO and TuRBO working on `custom` functions
 
@@ -71,7 +71,8 @@ Fortunately, the engineering effort is minimal. Here are some of the additions t
 
 The results look something like this:
 
-RESULTS
+<img width="450" src="https://github.com/user-attachments/assets/bd97e9dc-2fe3-418f-a33e-1f1035be71e5">
+
 
 ## Commentary and Conclusions
 
