@@ -1,6 +1,7 @@
 # Using MPD in 2024
 
 ## Set up
+
 Follow the [initial instructions from here](https://www.danaukes.com/notebook/mujoco-notes/) to install some of the binaries needed _but not packaged with_ `mujoco`.
 
 ```bash
