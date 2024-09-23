@@ -40,7 +40,7 @@ The script itself requires some additional logic to **store** the outputs, and v
 
 <img width="450" src="https://github.com/user-attachments/assets/d3987e4f-d9ae-46fb-ab39-79903f90238b">
 
-This is **highly** similar to the results from the paper, screenshotted below:
+This is **highly** similar to the results from [the paper](https://arxiv.org/pdf/2210.11662), screenshotted below:
 
 <img width="420" alt="Screenshot 2024-09-21 at 3 53 04 PM" src="https://github.com/user-attachments/assets/e14cb325-0ad5-4d7b-b660-f56d6156d189">
 
