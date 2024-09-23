@@ -4,7 +4,7 @@
 
 There are challenges with comparing our existing work with those of MPD:
 - It has been difficult to run and replicate the results of the `mujoco`-based environments, even within the MPD repo.
-- The synthetic functions mostly work, but it uses pre-generated information about priors and lengthscales which *are* incorporated into the MPD algorithm but are not for GIBO + TurBO. Configuring GIBO and TuRBO to incorporate that prior knowledge seemed out of scope.
+- The synthetic functions mostly work, but it uses pre-generated information about priors and lengthscales which *are* incorporated into the MPD algorithm but are not for GIBO + TurBO. 
 
 ## Proposed Solution:
 
