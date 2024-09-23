@@ -50,6 +50,21 @@ Since the `src/custom_functions.py` file is an isolated module, we can copy this
 - Change from negative to positive because MPD runs gradient maximization but TuRBO and GIBO run minimization
 - Add support for both `torch.tensor` (1 x D) inputs and `numpy.array` (0 X D) inputs used by GIBO and TuRBO respectively.
 
+Finally, to run this test you need to run:
+
+```bash
+python experiment.py \
+        --objective=custom_function_mpd \
+        --dim=200 \
+        --gibo_method=global \
+        --iters=750 \
+        --max_samples_per_iteration=10 \
+        --delta=0.8 \
+        --chase_min=False \
+        --save_data=True \
+        --delay_optimize_hypers=False
+```
+
 Similarly, we run this on the UBC Sockeye cluster, and yield the following results:
 
 <img width="450" alt="Screenshot 2024-09-21 at 3 53 04 PM" src="https://github.com/user-attachments/assets/cb00616a-9615-4e04-bc38-7a519f87ae5c">
@@ -71,7 +86,7 @@ This can be produced with:
 ```bash
 # Be in local-bo repo root, with pyenv activated
 python experiment.py \
-        --objective=custom_function_mpd \
+        --objective=ackley \
         --dim=200 \
         --gibo_method=global \
         --iters=750 \
@@ -84,7 +99,7 @@ python experiment.py \
 
 The results look something like this:
 
-<img width="500" src="https://github.com/tommysteryy/local-bo/blob/add-custom-function-mpd/plots/experiments/turbo_vs_gibo/turbo_vs_gibo_092224_003651.png?raw=true">
+<img width="600" src="https://github.com/tommysteryy/local-bo/blob/add-custom-function-mpd/plots/experiments/turbo_vs_gibo/turbo_vs_gibo_092224_003651.png?raw=true">
 
 ### Running MPD on `Ackley`
 
