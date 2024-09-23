@@ -1,6 +1,19 @@
 # Using MPD in 2024
 
-## Set up
+## Purpose
+This document aims to record some of the challenges and workarounds discovered when working with the MPD code. Can serve as a good onboarding guide for some. It will be broken into sub-sections with no particular order. You can see those subsections on the right hand side table of contents.
+
+## Environment
+
+The first part of working with any repository is setting up it's environment. The `local-bo-mpd` repository inherits this from the `gibo` repository, which, most importantly, relies on `mujoco_py` which is shown as ["deprecated" on their main repository](https://github.com/openai/mujoco-py).
+
+I found it quite difficult to work with `mujoco_py` but if you're up for it, [this](https://pytorch.org/rl/main/reference/generated/knowledge_base/MUJOCO_INSTALLATION.html#common-issues-during-import-or-when-rendering-mujoco-environments) is a good resource.
+
+After many tries, I could not seem to get `mujoco_py` work to compile within MPD due to the environment. Hence, I chose to upgrade to the new python bindings. This is also the suggestion from the `mujoco_py` repository.
+
+### Using new `mujoco` bindings
+
+#### Set up
 
 Follow the [initial instructions from here](https://www.danaukes.com/notebook/mujoco-notes/) to install some of the binaries needed _but not packaged with_ `mujoco`.
 
@@ -24,12 +37,15 @@ pip install botorch gpytorch torch torchvision gymnasium imageio
 ```
 From my testing, it didn't seem like we needed to pin these libraries. Often, _pinning_ was what created a ton of errors.
 
-Alternatively, you can just use
-```bash
-pip install -r mujoco_env.txt
-```
+#### Updating code for new bindings
+There were small minor changes necessary for running `mujoco` based environments with the new bindings. These were mostly because of upgrades of the `gymnasium` package.
 
-## Initial results
+Those changes are summarized [here](https://github.com/tommysteryy/local-bo-mpd/pull/3/files).
+
+
+## Re-running Experiments on main README
+
+The README lists 3 different experiments you can run with a simple command. Here are my results with each and some potential workarounds.
 
 ### RL experiments
 
