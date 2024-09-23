@@ -22,6 +22,8 @@ We will:
 - Run GIBO, TuRBO, MPD on the `custom` function as implemented in MPD. It turns out this is just a 200D rover control problem.
 - Run GIBO, TuRBO, MPD on the `Ackley` numeric function from `botorch.test_functions`, as been previously used in the GIBO vs TuRBO comparisons.
 
+Note: Due to time constraints, I was unable to unify the two frameworks, so instead I ran them each in their own space. This also helped prevent any unwanted performance changes. The GIBO and TuRBO experiments were, as usual, run in [`tommysteryy/local-bo`](https://github.com/tommysteryy/local-bo); while the MPD experiments were run in [`tommysteryy/local-bo-mpd`](https://github.com/tommysteryy/local-bo-mpd).
+
 ## Part 1: `custom` (200D Rover) Function
 
 ### Replicating MPD's `custom` function as-is
